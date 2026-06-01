@@ -1,0 +1,288 @@
+@import './harbour-chrome.css';
+
+:root {
+  --recipes-bg: #0f1419;
+  --recipes-surface: #1a2332;
+  --recipes-border: #2d3a4d;
+  --recipes-text: #f0f4f8;
+  --recipes-muted: #8b9cb3;
+  --recipes-accent: #f59e0b;
+  --recipes-accent-soft: rgba(245, 158, 11, 0.15);
+  --recipes-danger: #ef4444;
+  --recipes-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --recipes-tap-min: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--recipes-font);
+  background: var(--recipes-bg);
+  color: var(--recipes-text);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.recipes-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0) + 4rem);
+}
+
+.recipes-main {
+  flex: 1;
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.recipes-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--recipes-surface);
+  border-top: 1px solid var(--recipes-border);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.recipes-bottom-nav__btn {
+  min-height: var(--recipes-tap-min);
+  border: none;
+  background: transparent;
+  color: var(--recipes-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recipes-bottom-nav__btn--active {
+  color: var(--recipes-accent);
+  background: var(--recipes-accent-soft);
+}
+
+.recipes-panel__toolbar,
+.recipes-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.recipes-panel__title {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.recipes-panel__subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--recipes-muted);
+  font-size: 0.875rem;
+}
+
+.recipes-btn,
+.recipes-input,
+.recipes-textarea {
+  min-height: var(--recipes-tap-min);
+  font: inherit;
+  font-size: 0.9375rem;
+  border-radius: 8px;
+  border: 1px solid var(--recipes-border);
+  background: var(--recipes-surface);
+  color: var(--recipes-text);
+  padding: 0.5rem 0.75rem;
+}
+
+.recipes-btn {
+  cursor: pointer;
+}
+
+.recipes-btn--primary {
+  background: var(--recipes-accent);
+  border-color: var(--recipes-accent);
+  color: #1a1200;
+}
+
+.recipes-btn--danger {
+  color: var(--recipes-danger);
+}
+
+.recipes-input--qty {
+  max-width: 5rem;
+}
+
+.recipes-textarea {
+  width: 100%;
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.recipes-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.recipes-list,
+.recipes-ingredients,
+.recipes-plan-list,
+.recipes-shop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recipes-list__item,
+.recipes-plan-card {
+  width: 100%;
+  text-align: left;
+  background: var(--recipes-surface);
+  border: 1px solid var(--recipes-border);
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.recipes-list__item {
+  cursor: pointer;
+}
+
+.recipes-list__title,
+.recipes-plan-card__title,
+.recipes-detail__title {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.recipes-list__meta,
+.recipes-detail__meta {
+  color: var(--recipes-muted);
+  font-size: 0.8125rem;
+}
+
+.recipes-detail__heading {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.recipes-detail__instructions {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.recipes-plan-card__header,
+.recipes-plan-card__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.recipes-aisle__title {
+  position: sticky;
+  top: 0;
+  background: var(--recipes-bg);
+  margin: 0 0 0.5rem;
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+  color: var(--recipes-accent);
+}
+
+.recipes-shop-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--recipes-tap-min);
+}
+
+.recipes-empty,
+.recipes-error {
+  text-align: center;
+  color: var(--recipes-muted);
+  padding: 1rem;
+}
+
+.recipes-error {
+  color: var(--recipes-danger);
+  border-bottom: 1px solid var(--recipes-danger);
+}
+
+.recipes-unit-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--harbour-chrome-muted);
+  font-size: 12px;
+  margin-right: 0.75rem;
+}
+
+.recipes-unit-toggle select {
+  font: inherit;
+  background: var(--harbour-chrome-bg);
+  color: var(--harbour-chrome-text);
+  border: 1px solid var(--harbour-chrome-border);
+  border-radius: 4px;
+}
+
+.recipes-sheet {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 20;
+}
+
+.recipes-sheet__panel {
+  width: min(100%, 42rem);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--recipes-surface);
+  border-radius: 16px 16px 0 0;
+  padding: 1rem;
+}
+
+.recipes-sheet__header,
+.recipes-sheet__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.recipes-ingredient-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .recipes-sheet {
+    align-items: center;
+  }
+
+  .recipes-sheet__panel {
+    border-radius: 16px;
+  }
+
+  .recipes-ingredient-row {
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  }
+}
