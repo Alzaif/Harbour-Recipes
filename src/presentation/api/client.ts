@@ -6,9 +6,10 @@ import type {
   ShoppingList,
   UnitPreference,
 } from './types.js';
+import { apiUrl } from './app-path.js';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     ...init,
     credentials: 'include',
     headers: {
